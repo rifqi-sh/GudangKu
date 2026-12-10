@@ -1,0 +1,6 @@
+{
+  "name": "GudangLaju WMS",
+  "description": "Sistem manajemen pergudangan terintegrasi dengan Google Apps Script, Google Sheets sebagai database utama, dan Vercel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
