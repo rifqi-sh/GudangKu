@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   Boxes,
@@ -63,7 +63,11 @@ import {
 } from './components/ProcurementView';
 import { OpnameAndAnalysisView } from './components/OpnameAndAnalysisView';
 import { SuppliersView } from './components/SuppliersView';
-import { IntegrationView } from './components/IntegrationView';
+const IntegrationView = lazy(() =>
+  import('./components/IntegrationView').then((m) => ({
+    default: m.IntegrationView,
+  }))
+);
 import {
   ItemFormModal,
   MovementModal,
@@ -1075,18 +1079,26 @@ export default function App() {
         )}
 
         {section === 'integration' && (
-          <IntegrationView
-            config={config}
-            health={health}
-            spreadsheetName={snapshot.spreadsheetName}
-            lastSync={snapshot.lastSync}
-            busy={busy}
-            onTestConnection={handleTestConnection}
-            onConnectSheets={handleConnectSheets}
-            onDisconnectSheets={handleDisconnectSheets}
-            onMigrateLocalToSheets={handleMigrateLocalToSheets}
-            onResetLocalData={handleResetLocal}
-          />
+          <Suspense
+            fallback={
+              <div className="bg-white border border-[#EAE6E0] rounded-2xl p-10 text-center text-xs text-zinc-500">
+                Memuat pengaturan Google Sheets...
+              </div>
+            }
+          >
+            <IntegrationView
+              config={config}
+              health={health}
+              spreadsheetName={snapshot.spreadsheetName}
+              lastSync={snapshot.lastSync}
+              busy={busy}
+              onTestConnection={handleTestConnection}
+              onConnectSheets={handleConnectSheets}
+              onDisconnectSheets={handleDisconnectSheets}
+              onMigrateLocalToSheets={handleMigrateLocalToSheets}
+              onResetLocalData={handleResetLocal}
+            />
+          </Suspense>
         )}
         </main>
       </div>
